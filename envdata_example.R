@@ -128,6 +128,7 @@ setClass(
     )
 )
 
+## Verify pollution data are ok
 p <- new(
     "pollution_data_ok",
     data = pollution,
@@ -197,6 +198,7 @@ setClass(
     )
 )
 
+## Verify mortality data are ok
 m <- new(
     "mortality_data_ok",
     data = mortality,
@@ -264,6 +266,7 @@ setClass(
     )
 )
 
+## Verify weather data are ok
 w <- new(
     "weather_data_ok",
     data = weather,
@@ -301,6 +304,7 @@ setClass(
     }
 )
 
+## Check that mortality and pollution data merge ok
 mp <- new(
     "mortality_pollution_merge_ok",
     data = inner_join(mortality, pollution,
@@ -331,6 +335,7 @@ setClass(
     }
 )
 
+## Merge all data together and verify
 mpw <- new(
     "all_data_merge_ok",
     data = inner_join(mp@data, weather, join_by("date")),
